@@ -7,7 +7,7 @@ def create_app(test_config=None):
     
     # __name__ es el nombre del módulo actual
     # instance_relative_config=True indica que la configuración se cargará desde la carpeta instance, localizada fuera del paquete "flaskr"
-    app = Flask(__name__, instance_relative_config=True)
+    app = Flask(__name__, instance_relative_config=True, template_folder="templates", static_folder="static")
     
     # Se setea la configuracion predeterminada
     app.config.from_mapping(
@@ -33,7 +33,13 @@ def create_app(test_config=None):
     def hello():
         return 'Hello, World!'
 
+    @app.route('/')
+    def index():
+        return 'Home'
+
     from . import db
+    from . import auth
     db.init_app(app)
+    app.register_blueprint(auth.bp)
     
     return app

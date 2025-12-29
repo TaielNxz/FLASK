@@ -33,13 +33,16 @@ def create_app(test_config=None):
     def hello():
         return 'Hello, World!'
 
-    @app.route('/')
-    def index():
-        return 'Home'
-
-    from . import db
-    from . import auth
-    db.init_app(app)
-    app.register_blueprint(auth.bp)
+    from . import db, auth, blog
     
+    # Inicializar la base de datos con la app
+    db.init_app(app)
+    
+    # Registrar los Blueprints
+    app.register_blueprint(auth.bp)
+    app.register_blueprint(blog.bp)
+    
+    # Hace que "/" apunte al index del blog
+    app.add_url_rule('/', endpoint='index')
+
     return app

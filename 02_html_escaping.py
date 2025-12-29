@@ -7,9 +7,10 @@
 # - Al ejecutarse el "render_template()", flask asume que el codigo de error es 200, 
 #   por eso en el ejemplo de abajo se indica explicitamente el código 404
 # =========================================================================================== #
-
-from flask import request
+from flask import Flask, request
 from markupsafe import escape
+
+app = Flask(__name__)
 
 @app.route("/hello")
 def hello():

@@ -7,7 +7,7 @@ def create_app(test_config=None):
     
     # __name__ es el nombre del módulo actual
     # instance_relative_config=True indica que la configuración se cargará desde la carpeta instance, localizada fuera del paquete "flaskr"
-    app = Flask(__name__, instance_relative_config=True, template_folder="templates", static_folder="static")
+    app = Flask(__name__, instance_relative_config=True)
     
     # Se setea la configuracion predeterminada
     app.config.from_mapping(
